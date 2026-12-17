@@ -1,9 +1,0 @@
-# 本机/构建产物，不入版本库
-build-*/
-build-*/*
-dist/
-local.pri
-*.user
-*.user.*
-.vs/
-.vscode/ipch/

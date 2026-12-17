@@ -1,5 +1,0 @@
-# 复制为 local.pri 后按本机实际情况修改。local.pri 属于本机配置，不要提交/交付。
-#
-# OpenCV 4.12.0 Windows 官方预编译包解压后的 build 目录。
-# 目录内应存在 include\opencv2\opencv.hpp 和 x64\vc16\lib\opencv_world4120.lib
-OPENCV_DIR = D:/opencv/build

@@ -1,8 +1,0 @@
-<RCC>
-    <qresource prefix="/studio">
-        <file alias="usst.png">../camera/InGaAs_Cam/images/usst.png</file>
-        <file alias="style.qss">../ui/style.qss</file>
-        <file alias="down.xpm">../ui/icons/down.xpm</file>
-        <file alias="check.xpm">../ui/icons/check.xpm</file>
-    </qresource>
-</RCC>
