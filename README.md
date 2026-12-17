@@ -16,15 +16,20 @@
 
 ## 团队与分支
 
-| 负责人 | 分支 | 主要工作 |
+`main` 用于完整工程、联合调试与发布。三个个人分支按源码目录分工，分别保留自己的测试和中文进度总结。点击分支可直接进入对应工作区。
+
+| 负责人 | 个人分支 | 负责的源码与测试 |
 | --- | --- | --- |
-| 许城玮 | `MotorControlXuChengwei` | [电机控制](motion/)与模拟板卡，维护 ZMotion SDK、三轴、手轮、限位、急停监测和状态反馈。 |
-| 邓卓青 | `CameraControlDengZhuoqing` | [相机采集](camera/studio/)，维护双路视频、串口、图像处理、拍照和录像。 |
-| 赵紫阳 | `UiAndInterfacesZhaoZiyang` | [程序入口](app/)、[界面](ui/)、[动作流程](workflow/)，协调[公共类型](interfaces/)和整机集成。 |
+| 赵紫阳 | [UiAndInterfacesZhaoZiyang](https://github.com/xuchengwei533-wq/Qt-Based-In-Vivo-Fluorescence-Imaging-Software/tree/UiAndInterfacesZhaoZiyang) | [入口](app/)、[界面](ui/)、[公共接口](interfaces/)、[动作流程](workflow/) 和 `tests/test_studio.cpp` |
+| 邓卓青 | [CameraControlDengZhuoqing](https://github.com/xuchengwei533-wq/Qt-Based-In-Vivo-Fluorescence-Imaging-Software/tree/CameraControlDengZhuoqing) | [相机工程](camera/) 和 `tests/test_capture.cpp` |
+| 许城玮 | [MotorControlXuChengwei](https://github.com/xuchengwei533-wq/Qt-Based-In-Vivo-Fluorescence-Imaging-Software/tree/MotorControlXuChengwei) | [电机工程](motion/)、`tests/test_motion.cpp` 和 `tests/test_zmotion.cpp` |
 
-`main` 是团队集成分支。三条开发分支都包含完整程序。各自从最新的 `main` 同步，在负责的分支提交代码，完成测试后向 `main` 提交合并请求。涉及公共数据格式、运动方向、单位、故障或采集回执的修改，由相关模块负责人共同确认。
+### 协作方式
 
-个人开发分支在「个人进度」目录内保留以成员中文姓名命名的总结。提交合并请求时，请区分工程改动与个人记录。
+1. 在自己的分支内开发，按该分支 README 编译与测试。个人分支的 CMake 会从本地 `origin/main` 导出缺少的依赖到构建目录。用 `git fetch origin main` 更新依赖后，重新运行 CMake 配置。
+2. 保持各分支目录边界。请勿将整个 `main` 合回个人分支，否则其他模块也会被带入。多人修改接口时，先在 `main` 联调再更新依赖。
+3. 只将模块源码和对应测试的变更集成到 `main`。提交前检查 `git diff --name-status origin/main...HEAD`。个人进度和模块专用构建配置若也有变化，请分开提交，集成时只挑选源码和测试提交。
+4. 拆分时已在 `main` 记录三个模块的初始版本，保留完整工程。后续合并前仍须检查差异，确认没有误删其他模块，并在 `main` 运行完整测试。
 
 ## 软件架构
 
