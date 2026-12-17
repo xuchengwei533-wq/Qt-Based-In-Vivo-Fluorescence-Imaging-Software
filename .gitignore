@@ -1,0 +1,37 @@
+# Local build and deployment directories
+build/
+build-*/
+cmake-build-*/
+bin/
+dist/
+out/
+CMakeUserPresets.json
+compile_commands.json
+*.bundle
+debug/
+release/
+CMakeFiles/
+CMakeCache.txt
+*.obj
+*.o
+*.pdb
+*.exe
+*.log
+
+# IDE settings and machine-specific paths
+.vs/
+.vscode/
+.qtcreator/
+*.user
+*.user.*
+local.pri
+.venv/
+.env
+__pycache__/
+Thumbs.db
+
+# Camera data written beside the application
+Image/
+Videos/
+*.avi
+*.mp4
